@@ -187,18 +187,26 @@ output$map <- leaflet::renderLeaflet({
  
 # Output the current coordinates on the map
 output$current_coords_w <- renderText({
+  # Require the coordinates to exist first before rendering
+  req(input$map_bounds$west)
   paste0(round(input$map_bounds$west, 4), "° W")
 })
 
 output$current_coords_e <- renderText({
+  # Require the coordinates to exist first before rendering
+  req(input$map_bounds$east)
   paste0(round(input$map_bounds$east, 4), "° E")
 })
 
 output$current_coords_s <- renderText({
+  # Require the coordinates to exist first before rendering
+  req(input$map_bounds$south)
   paste0(round(input$map_bounds$south, 4), "° S")
 })
 
 output$current_coords_n <- renderText({
+  # Require the coordinates to exist first before rendering
+  req(input$map_bounds$north)
   paste0(round(input$map_bounds$north, 4), "° N")
 })
 ```
@@ -208,6 +216,8 @@ output$current_coords_n <- renderText({
 ## {.sidebar}
 
 **Get summary stats over a spatial area:** 
+
+The default spatial area covers the entire extent. Adjust as needed.
 
 ```{r}
 # Input: Specify the coordinates for the spatial area you want
@@ -296,6 +306,12 @@ table_summary <- reactive({
 
 # Show the values in an HTML table
 output$values <- renderTable({
+  # Make sure extent is valid first before rendering
+  validate(
+    need(input$west_coord < input$east_coord, "Invalid extent; please check your West and East coordinates"),
+    need(input$south_coord < input$north_coord, "Invalid extent; please check your South and North coordinates")
+  )
+  
   table_summary()
 }, digits = 4)
 

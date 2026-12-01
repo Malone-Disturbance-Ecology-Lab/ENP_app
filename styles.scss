@@ -7,6 +7,7 @@ $yale-gray: #968C84;
 $cream: #F4F3EE;
 $gray: #191919;
 $dark-green: #234022;
+$bright-green:#23967F;
 $cool-gray: #fafafa;
 $white: #ffffff;
 $light-orange: #FDF2ED;
@@ -16,11 +17,13 @@ $pistachio: #88D18A;
 $tea-green: #CCDDB7;
 $melon: #F0B7B3;
 $ash-gray: #b7cece;
+$pale-sky: #BDCDDB;
+$powder-blue: #A2B9CD;
 
 // Base document colors
 $navbar-bg: $yale-blue; // navbar background color
 $navbar-hl: $white; // navbar link highlight color
-$body-bg: $ash-gray; // page background color
+$body-bg: $pale-sky; // page background color
 
 /*-- scss:rules --*/
 .card-body {
@@ -32,7 +35,7 @@ $body-bg: $ash-gray; // page background color
 }
 
 .btn:hover {
-  background-color: $melon;
+  background-color: $bright-green;
 }
 
 .quarto-dashboard aside.sidebar {
@@ -49,4 +52,12 @@ $body-bg: $ash-gray; // page background color
 
 .form-control:focus {
   background-color: $cool-gray;
+}
+
+.navbar-title {
+  font-family: "Roboto";
+}
+
+.navbar-nav .nav-link {
+  font-family: "Roboto";
 }

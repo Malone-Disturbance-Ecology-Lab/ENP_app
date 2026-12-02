@@ -81,7 +81,7 @@ McLeod, G., Tupaj, M., Gann, D., Ross, M., & Malone, S. L. (2025). Fires enhance
 
 This map contains the total number of fires and years since the last fire across different ecosystems in the Florida Everglades. These data layers were created from [Fire in the Everglades, 1978-2023](https://doi.org/10.6073/pasta/72db80a33574c8ad936673d720c9360f). 
 
-The layers were simplified due to their large size. Please note that the map can take up to a minute to load.
+The layers were simplified due to their large size. Please note that the map can take up to a minute to load. Thank you for your patience.
 
 **Current map coordinates:**
 
